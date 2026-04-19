@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>방치 공장: 중세시대 — Idle Factory: Medieval</title>
+<meta name="description" content="방치형 공장 경영 게임. 자원을 채집하고, 무기와 방어구를 제작하고, 에이전트를 키워 보스를 처치하세요." />
+<style>
+  :root {
+    --bg: #0f1115;
+    --bg-soft: #161a22;
+    --border: #242a36;
+    --text: #e7e9ee;
+    --muted: #9aa3b2;
+    --accent: #6ec87a;
+    --accent-2: #3da5d9;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Pretendard",
+                 "Noto Sans KR", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 17, 21, 0.8);
+    backdrop-filter: blur(8px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .nav {
+    max-width: 960px; margin: 0 auto;
+    padding: 16px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 17px;
+  }
+  .brand-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center;
+    font-size: 16px;
+  }
+  .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  .nav-links a { color: var(--muted); }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+  main { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  .hero {
+    padding: 88px 0 72px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 0 0 16px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 0%, #c9cfdb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero p {
+    font-size: 17px;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #1a1205;
+    font-weight: 600;
+    border-radius: 10px;
+    font-size: 15px;
+    transition: transform .15s ease;
+  }
+  .cta:hover { transform: translateY(-1px); text-decoration: none; }
+  .cta.secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  section h2 {
+    font-size: 22px;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .gameplay {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  @media (max-width: 640px) {
+    .gameplay { grid-template-columns: 1fr; }
+  }
+  .gameplay .card h3 { color: var(--text); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+    padding: 28px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  footer .links { display: flex; gap: 18px; justify-content: center; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="brand-icon">&#9876;</div>
+      <span>Idle Factory</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#features">특징</a>
+      <a href="#gameplay">게임플레이</a>
+      <a href="#download">다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" style="border-top: none;">
+    <h1>방치 공장<br/><span style="font-size: 0.6em; color: var(--muted); font-weight: 500;">중세시대</span></h1>
+    <p>자원을 채집하고, 무기와 방어구를 제작하고, 에이전트를 키워 보스를 처치하세요. 방치형 공장 경영의 재미를 느껴보세요.</p>
+    <div class="cta-row">
+      <a class="cta" href="#download">다운로드</a>
+      <a class="cta secondary" href="#features">자세히 보기</a>
+    </div>
+  </section>
+
+  <section id="features">
+    <h2>게임 특징</h2>
+    <div class="features">
+      <div class="card">
+        <h3>자원 채집</h3>
+        <p>타일맵 위의 나무, 광산 등 다양한 자원에 접근하면 자동으로 채집이 시작됩니다.</p>
+      </div>
+      <div class="card">
+        <h3>장비 제작</h3>
+        <p>채집한 재료로 무기와 방어구를 제작하세요. 무기 제작대와 방어구 제작대가 따로 배치되어 있습니다.</p>
+      </div>
+      <div class="card">
+        <h3>에이전트 시스템</h3>
+        <p>자동 생성되는 에이전트에게 장비를 분배하고, 보스와의 전투에 투입하세요.</p>
+      </div>
+      <div class="card">
+        <h3>보스 전투</h3>
+        <p>보스를 처치하면 코인을 획득하고 다음 보스가 등장합니다. 제작대와 에이전트를 업그레이드하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gameplay">
+    <h2>게임플레이</h2>
+    <div class="gameplay">
+      <div class="card">
+        <h3>채집 & 제작</h3>
+        <p>WASD로 캐릭터를 이동해 자원 근처에 가면 자동 채집이 시작됩니다. 채집한 아이템을 제작대 근처로 가져가면 자동으로 장비가 제작됩니다.</p>
+      </div>
+      <div class="card">
+        <h3>전투 & 성장</h3>
+        <p>에이전트는 N초마다 자동 생성되어 보스에게 돌격합니다. 보스 타격 시 코인이 드롭되며, 코인으로 제작대와 에이전트를 업그레이드할 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <h2>다운로드</h2>
+    <div class="features">
+      <div class="card">
+        <h3>Google Play</h3>
+        <p>곧 출시 예정입니다.</p>
+      </div>
+      <div class="card">
+        <h3>App Store</h3>
+        <p>곧 출시 예정입니다.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="links">
+    <a href="/app-ads.txt">app-ads.txt</a>
+  </div>
+  <div>&copy; 2026 yunhodad. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
